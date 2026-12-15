@@ -27,7 +27,7 @@ dependencies = [
 
 [project.optional-dependencies]
 mcp = ["mcp>=1.0.0"]
-test = ["pytest>=7.0.0", "pytest-cov>=4.0.0"]
+test = ["pytest>=7.0.0", "pytest-cov>=4.0.0", "httpx>=0.27.0"]
 
 [project.scripts]
 dft-forge = "dft_forge.cli:main"
@@ -42,3 +42,12 @@ include = ["dft_forge*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-v --tb=short"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+# 只拦截真正的错误（语法错误、未定义名、死代码、重复定义等）。
+# 风格类规则不进入 CI，避免历史代码被一次性大规模重排。
+select = ["E9", "F63", "F7", "F82"]

@@ -7,6 +7,7 @@ import pytest
 from dft_forge.llm import DummyLLMProvider, LLMRequest, LLMResponse
 from dft_forge.planner import Planner
 from dft_forge.agent import Agent, SolveResult
+from dft_forge.executor import FakeExecutor
 from dft_forge.ledger import EvidenceLedger
 
 
@@ -57,14 +58,14 @@ class TestPlanner:
 class TestAgent:
     def test_solve_known_task(self, tmp_path):
         ledger = EvidenceLedger(tmp_path / "ledger.db")
-        agent = Agent(ledger=ledger)
+        agent = Agent(ledger=ledger, executor=FakeExecutor())
         result = agent.solve_from_prompt("vc-relax Si", tmp_path, task_id="T1_Si_vcrelax")
         assert result.task_id == "T1_Si_vcrelax"
         assert result.ledger_rows == 1
         assert result.result is not None
 
     def test_solve_writes_output(self, tmp_path):
-        agent = Agent()
+        agent = Agent(executor=FakeExecutor())
         out_file = tmp_path / "result.json"
         result = agent.solve_from_prompt(
             "vc-relax Si", tmp_path, out=out_file, task_id="T1_Si_vcrelax"
@@ -73,6 +74,6 @@ class TestAgent:
         assert result.status in {"pass", "fail", "incomplete", "unsupported"}
 
     def test_solve_unsupported_workflow(self, tmp_path):
-        agent = Agent()
+        agent = Agent(executor=FakeExecutor())
         result = agent.solve_from_prompt("unknown task type", tmp_path)
         assert result.status == "unsupported"

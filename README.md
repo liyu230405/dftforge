@@ -1,5 +1,9 @@
 # DFT-Forge
 
+[![CI](https://github.com/liyu230405/dftforge/actions/workflows/ci.yml/badge.svg)](https://github.com/liyu230405/dftforge/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12-3776AB)](https://github.com/liyu230405/dftforge/blob/main/pyproject.toml)
+[![Tests](https://img.shields.io/badge/tests-1125%20offline-2ea44f)](https://github.com/liyu230405/dftforge/actions/workflows/ci.yml)
+
 **General-purpose scientific computation agent** — an engine-agnostic graph runtime with three DFT engines (Quantum ESPRESSO, VASP, ABINIT).
 
 > "LLM 只决定做什么；确定性程序决定输入文件如何生成、程序如何运行、结果如何解析和是否可信。"
@@ -46,6 +50,16 @@ python -m dft_forge.cli ledger query --task-id T1_Si_vcrelax --limit 20
 # Start web chat backend
 python -m dft_forge.web
 ```
+
+Run the test suite locally (the same commands CI runs):
+
+```bash
+pip install -e ".[test]"
+pytest -q        # 1125 offline tests (FakeExecutor + real engine output fixtures), ~40 s
+ruff check .     # critical errors only: syntax, undefined names, dead code
+```
+
+No DFT binary, pseudopotential download or network access is required for the suite; tests that touch real binaries are skipped when the binary is absent.
 
 ## Project Structure
 

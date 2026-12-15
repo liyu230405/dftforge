@@ -104,7 +104,8 @@ class TestWebBackend:
         assert data["results"][0]["tool_id"] == "doctor"
         assert data["results"][0]["returncode"] == 0
         assert "json" in data["results"][0]
-        assert data["results"][0]["json"]["qe_binary"] is not None
+        # doctor 的环境字段只要求存在，不要求本机装了 QE（CI 上通常没有）
+        assert "qe_binary" in data["results"][0]["json"]
 
 
 class TestAgentLoop:
