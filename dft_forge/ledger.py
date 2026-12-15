@@ -78,7 +78,7 @@ class EvidenceLedger:
 
     def record_run(
         self,
-        run_record: "RunRecord | None" = None,
+        run_record: "LedgerRunRecord | None" = None,
         *,
         task_id: str = "",
         task_type: str = "",

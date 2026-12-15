@@ -14,7 +14,7 @@ import time
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
 from dft_forge.catalog import get_material_profile, get_task_spec
 from dft_forge.compiler import QECompiler, MATERIAL_DB
@@ -31,6 +31,9 @@ from dft_forge.parser import QEParser, ParsedVCResult, ParsedBands, ParsedDOS
 from dft_forge.protocol.schemas import EvidenceBundle, TaskSpec, VerificationInput
 from dft_forge.recovery import RecoveryController
 from dft_forge.verifier import ScientificVerifier, ConvergenceReport
+
+if TYPE_CHECKING:
+    from dft_forge.ledger import EvidenceLedger
 
 
 @dataclass
