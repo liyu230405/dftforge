@@ -433,7 +433,9 @@ class TestRunTaskDeterministicT2:
         with patch.object(TaskRunner, '__init__', lambda self, *a, **kw: None), \
              patch.object(TaskRunner, 'run_t2_bands', return_value={"task_id": "T2_Si_bands", "status": "pass"}) as mock_run:
             # Need to set attributes manually since we bypass __init__
-            result = run_task_deterministic("T2_Si_bands", tmp_path, pseudo_dir=pseudo_dir)
+            result = run_task_deterministic(
+                "T2_Si_bands", tmp_path, pseudo_dir=pseudo_dir, executor=FakeExecutor()
+            )
 
         mock_run.assert_called_once_with("T2_Si_bands", tmp_path, retry_params=None)
         assert result["status"] == "pass"
@@ -450,7 +452,9 @@ class TestRunTaskDeterministicT2:
 
         with patch.object(TaskRunner, '__init__', lambda self, *a, **kw: None), \
              patch.object(TaskRunner, 'run_t2_dos', return_value={"task_id": "T2_Si_dos", "status": "pass"}) as mock_run:
-            result = run_task_deterministic("T2_Si_dos", tmp_path, pseudo_dir=pseudo_dir)
+            result = run_task_deterministic(
+                "T2_Si_dos", tmp_path, pseudo_dir=pseudo_dir, executor=FakeExecutor()
+            )
 
         mock_run.assert_called_once_with("T2_Si_dos", tmp_path, retry_params=None)
         assert result["status"] == "pass"
